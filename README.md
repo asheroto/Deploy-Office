@@ -23,6 +23,8 @@ Uncheck any apps you don't want (Access, Publisher, Teams, OneDrive, and so on).
 
 If the PC has an older MSI-based Office (2016 or earlier), tick **Remove old MSI versions of Office** to uninstall it as part of the install.
 
+If setup fails because of a broken or leftover Office install, run [OfficeScrubber](https://github.com/abbodi1406/BatUtil/tree/master/OfficeScrubber) to remove it completely, reboot, then try again.
+
 ## Why Use This?
 
 Because it's a tiny executable (about 150 KB) that downloads the latest version of Office and installs it for you. No need to download the installer, write XML configuration files, or run the setup manually.
@@ -182,13 +184,13 @@ autostart=true
 ```ini
 year=2024
 edition=Professional Plus - Volume
-exclude_apps=Access,Publisher,Skype
+exclude_apps=Access,Publisher
 add_visio=true
 add_project=true
 shortcuts_scope=user
 ```
 
-- Installs Professional Plus 2024 without Access, Publisher, or Skype for Business.
+- Installs Professional Plus 2024 without Access or Publisher.
 - Also installs Visio Professional 2024 and Project Professional 2024 (Volume).
 - Creates desktop shortcuts for the current user only.
 
@@ -251,7 +253,7 @@ Runs with `silent=true` or `autoclose=true` always write the log, because the wi
 | `edition`          | No       | Microsoft 365 Enterprise   | Defines the Office edition to install. Accepts a name or index (e.g., `Standard`, `Professional Plus`). |
 | `shortcuts`        | No       | Enabled                    | Controls whether desktop shortcuts are created. Set to `true` or `false`.                               |
 | `shortcuts_scope`  | No       | `all`                      | `all` puts shortcuts on the Public Desktop (every user sees them), `user` puts them on the current user's Desktop only. |
-| `exclude_apps`     | No       | None                       | Comma-separated apps to skip: `Word`, `Excel`, `PowerPoint`, `Outlook`, `OneNote`, `New Outlook` (or `OutlookForWindows`), `Access`, `Publisher`, `Teams`, `OneDrive`, `Skype` (or `Lync`). |
+| `exclude_apps`     | No       | None                       | Comma-separated apps to skip: `Word`, `Excel`, `PowerPoint`, `Outlook`, `OneNote`, `New Outlook` (or `OutlookForWindows`), `Access`, `Publisher`, `Teams`, `OneDrive`. |
 | `remove_msi`       | No       | Disabled                   | Set to `true` to uninstall MSI-based Office (2016 or earlier), including MSI Visio and Project, before installing. |
 | `add_visio`        | No       | Disabled                   | Set to `true` to also install Visio Professional, matching the selected year and Retail/Volume type.    |
 | `add_project`      | No       | Disabled                   | Set to `true` to also install Project Professional, matching the selected year and Retail/Volume type.  |

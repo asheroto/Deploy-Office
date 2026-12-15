@@ -103,8 +103,7 @@ Public Class Main
             {"Access", "Access"},
             {"Publisher", "Publisher"},
             {"Teams", "Teams"},
-            {"OneDrive", "OneDrive"},
-            {"Skype", "Lync"}
+            {"OneDrive", "OneDrive"}
         }
         For Each app As String In AppIDs.Keys
             CheckedListBox_Apps.Items.Add(app, True)
@@ -322,7 +321,9 @@ Public Class Main
     End Sub
 
     Private Sub SetAppChecked(app As String, isChecked As Boolean)
-        ' Accept either the display name or the ODT ID (e.g. Skype or Lync)
+        ' Accept either the display name or the ODT ID (e.g. New Outlook or OutlookForWindows)
+        ' Skype for Business is always excluded, so old configs that list it need no warning
+        If String.Equals(app, "Skype", StringComparison.OrdinalIgnoreCase) OrElse String.Equals(app, "Lync", StringComparison.OrdinalIgnoreCase) Then Return
         For i As Integer = 0 To CheckedListBox_Apps.Items.Count - 1
             Dim name As String = CheckedListBox_Apps.Items(i).ToString()
             If String.Equals(name, app, StringComparison.OrdinalIgnoreCase) OrElse String.Equals(AppIDs(name), app, StringComparison.OrdinalIgnoreCase) Then
@@ -483,6 +484,10 @@ Public Class Main
                         productNode.AppendChild(excludeNode)
                     End If
                 Next
+                ' Skype for Business is retired, so never install it
+                Dim lyncNode As XmlElement = xmlDoc.CreateElement("ExcludeApp")
+                lyncNode.SetAttribute("ID", "Lync")
+                productNode.AppendChild(lyncNode)
             Next
 
             ' Remove MSI-based Office (2016 and earlier) before installing
